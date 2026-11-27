@@ -62,7 +62,7 @@ public abstract class GenericDao<T> {
 
     public List<T> buscarTodos() {
         try {
-            String jpql = "SELECT e FROM " + entityClass.getSimpleName() + " e";
+            String jpql = "SELECT e FROM " + entityClass.getSimpleName() + " e ORDER BY e.id ASC";
 
             return em.createQuery(jpql, entityClass).getResultList();
         } catch (Exception e) {

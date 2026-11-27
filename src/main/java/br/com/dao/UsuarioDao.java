@@ -12,7 +12,7 @@ public class UsuarioDao extends GenericDao<Usuario> {
 
     public List<Usuario> buscarPorCpf(String cpf) {
         try {
-            String jpql = "SELECT u FROM Usuario u WHERE u.cpf = :cpf";
+            String jpql = "SELECT u FROM Usuario u WHERE u.cpf = :cpf ORDER BY u.id ASC";
 
             return em.createQuery(jpql, Usuario.class)
                     .setParameter("cpf", cpf)

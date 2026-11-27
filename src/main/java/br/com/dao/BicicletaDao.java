@@ -12,7 +12,7 @@ public class BicicletaDao extends GenericDao<Bicicleta> {
 
     public List<Bicicleta> buscarPorCodigo(String codigo) {
         try {
-            String jpql = "SELECT b FROM Bicicleta b WHERE b.codigo = :codigo";
+            String jpql = "SELECT b FROM Bicicleta b WHERE b.codigo = :codigo ORDER BY b.id ASC";
 
             return em.createQuery(jpql, Bicicleta.class)
                     .setParameter("codigo", codigo)
@@ -25,7 +25,7 @@ public class BicicletaDao extends GenericDao<Bicicleta> {
 
     public List<Bicicleta> buscarPorEstacao(long idEstacao) {
         try {
-            String jpql = "SELECT b FROM Bicicleta b WHERE b.estacao.id = :id";
+            String jpql = "SELECT b FROM Bicicleta b WHERE b.estacao.id = :id ORDER BY b.id ASC";
 
             return em.createQuery(jpql, Bicicleta.class)
                     .setParameter("id", idEstacao)

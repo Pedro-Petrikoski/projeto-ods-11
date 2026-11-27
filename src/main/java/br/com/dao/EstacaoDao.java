@@ -12,7 +12,7 @@ public class EstacaoDao extends GenericDao<Estacao> {
 
     public List<Estacao> buscarPorNome(String nome) {
         try {
-            String jpql = "SELECT e FROM Estacao e WHERE e.nome = :nome";
+            String jpql = "SELECT e FROM Estacao e WHERE e.nome = :nome ORDER BY e.id ASC";
 
             return em.createQuery(jpql, Estacao.class)
                     .setParameter("nome", nome)

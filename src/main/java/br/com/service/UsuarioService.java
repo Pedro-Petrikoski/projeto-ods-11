@@ -79,6 +79,10 @@ public class UsuarioService {
                     "O CPF deve ser informado.");
         }
 
+        if (!cpf.matches("\\d{11}")) {
+            throw new IllegalArgumentException("O CPF deve conter exatamente 11 digitos numericos.");
+        }
+
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException(
                     "O email deve ser informado.");

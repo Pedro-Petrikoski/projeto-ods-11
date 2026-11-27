@@ -38,6 +38,10 @@ public class EmprestimoService {
                 throw new IllegalArgumentException("Usuario nao encontrado.");
             }
 
+            if (!emprestimoDao.buscarAtivosPorUsuario(idUsuario).isEmpty()) {
+                throw new IllegalArgumentException("O usuario ja possui um emprestimo ativo.");
+            }
+
             if (bicicleta == null) {
                 throw new IllegalArgumentException("Bicicleta nao encontrada.");
             }
