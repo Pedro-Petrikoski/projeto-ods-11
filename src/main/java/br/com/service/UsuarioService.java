@@ -5,12 +5,16 @@ import br.com.model.Usuario;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 
+import br.com.dao.EmprestimoDao;
+
 public class UsuarioService {
 
     private UsuarioDao usuarioDao;
+    private final EmprestimoDao emprestimoDao;
 
     public UsuarioService(EntityManager em) {
-        usuarioDao = new UsuarioDao(em);
+        this.usuarioDao = new UsuarioDao(em);
+        this.emprestimoDao = new EmprestimoDao(em);
     }
 
     public void inserir(Usuario usuario) {
@@ -24,6 +28,11 @@ public class UsuarioService {
     }
 
     public void excluir(Usuario usuario) {
+        if (!emprestimoDao.buscarPorUsuario(usuario.getId()).isEmpty()) {
+            throw new IllegalArgumentException(
+                    "O usuario possui historico de emprestimos.");
+        }
+
         usuarioDao.remover(usuario);
     }
 

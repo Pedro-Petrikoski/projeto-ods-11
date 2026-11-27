@@ -1,17 +1,49 @@
 package br.com.view;
 
-import java.util.Scanner;
+import br.com.service.BicicletaService;
+import br.com.service.EmprestimoService;
 import br.com.service.EstacaoService;
+import br.com.service.ManutencaoService;
+import br.com.service.UsuarioService;
+import br.com.service.RelatorioService;
 import jakarta.persistence.EntityManager;
+
+import java.util.Scanner;
 
 public class MenuPrincipal {
 
     private final Scanner scanner;
     private final EstacaoView estacaoView;
+    private final UsuarioView usuarioView;
+    private final BicicletaView bicicletaView;
+    private final EmprestimoView emprestimoView;
+    private final ManutencaoView manutencaoView;
+    private final RelatorioView relatorioView;
 
     public MenuPrincipal(Scanner scanner, EntityManager em) {
+
         this.scanner = scanner;
-        this.estacaoView = new EstacaoView(scanner, new EstacaoService(em));
+
+        EstacaoService estacaoService = new EstacaoService(em);
+        UsuarioService usuarioService = new UsuarioService(em);
+        BicicletaService bicicletaService = new BicicletaService(em);
+        EmprestimoService emprestimoService = new EmprestimoService(em);
+        ManutencaoService manutencaoService = new ManutencaoService(em);
+        RelatorioService relatorioService = new RelatorioService(em);
+
+        this.estacaoView = new EstacaoView(
+                scanner, estacaoService);
+        this.usuarioView = new UsuarioView(
+                scanner, usuarioService);
+        this.bicicletaView = new BicicletaView(
+                scanner, bicicletaService, estacaoService);
+        this.emprestimoView = new EmprestimoView(
+                scanner, emprestimoService, usuarioService,
+                bicicletaService, estacaoService);
+        this.manutencaoView = new ManutencaoView(
+                scanner, manutencaoService, bicicletaService);
+        this.relatorioView = new RelatorioView(
+                scanner, relatorioService);
     }
 
     public void iniciar() {
@@ -34,11 +66,11 @@ public class MenuPrincipal {
 
             switch (opcao) {
                 case "1" -> estacaoView.iniciar();
-                case "2" -> System.out.println("Usuarios");
-                case "3" -> System.out.println("Bicicletas");
-                case "4" -> System.out.println("Emprestimos");
-                case "5" -> System.out.println("Manutencoes");
-                case "6" -> System.out.println("Relatorios");
+                case "2" -> usuarioView.iniciar();
+                case "3" -> bicicletaView.iniciar();
+                case "4" -> emprestimoView.iniciar();
+                case "5" -> manutencaoView.iniciar();
+                case "6" -> relatorioView.iniciar();
                 case "0" -> continuar = false;
                 default -> System.out.println("Opcao invalida!");
             }

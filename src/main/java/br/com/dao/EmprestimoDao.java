@@ -37,7 +37,6 @@ public class EmprestimoDao extends GenericDao<Emprestimo> {
     }
 
     public List<Emprestimo> buscarPorEstacao(long idEstacao) {
-
         try {
             return em.createQuery(
                             "SELECT e FROM Emprestimo e " +
@@ -50,6 +49,21 @@ public class EmprestimoDao extends GenericDao<Emprestimo> {
         } catch (Exception e) {
             throw new DataAccessException(
                     "Erro ao buscar emprestimos por estacao.", e);
+        }
+    }
+
+    public List<Emprestimo> buscarPorBicicleta(long idBicicleta) {
+        try {
+            return em.createQuery(
+                            "SELECT e FROM Emprestimo e " +
+                                    "WHERE e.bicicleta.id = :id",
+                            Emprestimo.class)
+                    .setParameter("id", idBicicleta)
+                    .getResultList();
+
+        } catch (Exception e) {
+            throw new DataAccessException(
+                    "Erro ao buscar emprestimos por bicicleta.", e);
         }
     }
 }
