@@ -5,7 +5,6 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 
 public abstract class GenericDao<T> {
-
     protected EntityManager em;
     private Class<T> entityClass;
 

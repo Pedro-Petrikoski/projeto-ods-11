@@ -24,7 +24,6 @@ import java.nio.file.Path;
 import java.io.IOException;
 
 public class RelatorioService {
-
     private final BicicletaDao bicicletaDao;
     private final EstacaoDao estacaoDao;
     private final EmprestimoDao emprestimoDao;
@@ -33,7 +32,6 @@ public class RelatorioService {
     private PersistenciaStrategy estrategiaPersistencia;
 
     public RelatorioService(EntityManager em) {
-
         this.bicicletaDao = new BicicletaDao(em);
         this.estacaoDao = new EstacaoDao(em);
         this.emprestimoDao = new EmprestimoDao(em);
@@ -44,7 +42,6 @@ public class RelatorioService {
 
     public void setEstrategiaPersistencia(
             PersistenciaStrategy estrategia) {
-
         if (estrategia == null) {
             throw new IllegalArgumentException(
                     "Estrategia de persistencia invalida.");
@@ -54,7 +51,6 @@ public class RelatorioService {
     }
 
     public Map<String, Long> bicicletasPorStatus() {
-
         return bicicletaDao.buscarTodos()
                 .stream()
                 .collect(Collectors.groupingBy(
@@ -63,7 +59,6 @@ public class RelatorioService {
     }
 
     public Map<Estacao, Long> ocupacaoPorEstacao() {
-
         List<Bicicleta> bicicletas = bicicletaDao.buscarTodos();
 
         return estacaoDao.buscarTodos()
@@ -78,7 +73,6 @@ public class RelatorioService {
     }
 
     public long quantidadeEmprestimosAtivos() {
-
         return emprestimoDao.buscarTodos()
                 .stream()
                 .filter(e -> e.getDataDevolucao() == null)
@@ -86,7 +80,6 @@ public class RelatorioService {
     }
 
     public long quantidadeEmprestimosFinalizados() {
-
         return emprestimoDao.buscarTodos()
                 .stream()
                 .filter(e -> e.getDataDevolucao() != null)
@@ -94,7 +87,6 @@ public class RelatorioService {
     }
 
     public double tempoMedioUtilizacao() {
-
         return emprestimoDao.buscarTodos()
                 .stream()
                 .filter(e -> e.getDataDevolucao() != null)
@@ -106,7 +98,6 @@ public class RelatorioService {
     }
 
     public Map<String, Long> rankingBicicletas() {
-
         Map<String, Long> ranking = emprestimoDao.buscarTodos()
                 .stream()
                 .collect(Collectors.groupingBy(
@@ -117,7 +108,6 @@ public class RelatorioService {
     }
 
     public Map<String, Long> rankingEstacoes() {
-
         Map<String, Long> ranking = emprestimoDao.buscarTodos()
                 .stream()
                 .collect(Collectors.groupingBy(
@@ -130,7 +120,6 @@ public class RelatorioService {
     }
 
     public Map<String, Long> manutencoesPorStatus() {
-
         return manutencaoDao.buscarTodos()
                 .stream()
                 .collect(Collectors.groupingBy(
@@ -140,7 +129,6 @@ public class RelatorioService {
 
     private Map<String, Long> ordenarRanking(
             Map<String, Long> ranking) {
-
         return ranking.entrySet()
                 .stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue()
@@ -154,7 +142,6 @@ public class RelatorioService {
     }
 
     public Relatorio gerarRelatorio() {
-
         Map<String, String> ocupacao = new LinkedHashMap<>();
 
         ocupacaoPorEstacao().forEach((estacao, quantidade) -> {
@@ -179,7 +166,6 @@ public class RelatorioService {
     }
 
     public void salvar(String nomeArquivo) {
-
         String caminho = prepararCaminho(nomeArquivo);
 
         estrategiaPersistencia.salvar(
@@ -187,7 +173,6 @@ public class RelatorioService {
     }
 
     public Relatorio carregar(String nomeArquivo) {
-
         String caminho = prepararCaminho(nomeArquivo);
 
         if (!Files.isRegularFile(Path.of(caminho))) {
@@ -199,7 +184,6 @@ public class RelatorioService {
     }
 
     private String prepararCaminho(String nomeArquivo) {
-
         if (nomeArquivo == null ||
                 !nomeArquivo.matches(
                         "[a-zA-Z0-9_-]+\\.(txt|dat|json)")) {
@@ -210,7 +194,6 @@ public class RelatorioService {
 
         try {
             Files.createDirectories(Path.of("relatorios"));
-
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Erro ao criar pasta de relatorios.", e);

@@ -13,7 +13,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class EmprestimoView {
-
     private final Scanner scanner;
     private final EmprestimoService emprestimoService;
     private final UsuarioService usuarioService;
@@ -37,7 +36,6 @@ public class EmprestimoView {
     }
 
     public void iniciar() {
-
         boolean continuar = true;
 
         while (continuar) {
@@ -72,7 +70,6 @@ public class EmprestimoView {
     }
 
     private void retirar() {
-
         System.out.println("\nUsuarios cadastrados:");
 
         for (Usuario usuario :
@@ -103,7 +100,6 @@ public class EmprestimoView {
     }
 
     private void devolver() {
-
         listarAtivos();
 
         System.out.print("ID do emprestimo: ");
@@ -132,7 +128,6 @@ public class EmprestimoView {
     }
 
     private void listar() {
-
         for (Emprestimo emprestimo :
                 emprestimoService.buscarTodosOsEmprestimos()) {
 
@@ -141,7 +136,6 @@ public class EmprestimoView {
     }
 
     private void listarAtivos() {
-
         System.out.println("\nEmprestimos ativos:");
 
         for (Emprestimo emprestimo :
@@ -152,7 +146,6 @@ public class EmprestimoView {
     }
 
     private void buscar() {
-
         System.out.print("ID do emprestimo: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -168,7 +161,6 @@ public class EmprestimoView {
     }
 
     private void buscarPorUsuario() {
-
         System.out.print("ID do usuario: ");
         long idUsuario = Long.parseLong(scanner.nextLine());
 
@@ -185,7 +177,6 @@ public class EmprestimoView {
     }
 
     private void exibirEmprestimo(Emprestimo emprestimo) {
-
         System.out.println("-------------------------");
         System.out.println("ID: " + emprestimo.getId());
 

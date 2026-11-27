@@ -6,7 +6,6 @@ import br.com.service.EstacaoService;
 import java.util.Scanner;
 
 public class EstacaoView {
-
     private final Scanner scanner;
     private final EstacaoService estacaoService;
 
@@ -16,7 +15,6 @@ public class EstacaoView {
     }
 
     public void iniciar() {
-
         boolean continuar = true;
 
         while (continuar) {
@@ -49,7 +47,6 @@ public class EstacaoView {
     }
 
     private void cadastrar() {
-
         System.out.print("Nome: ");
         String nome = scanner.nextLine();
 
@@ -67,7 +64,6 @@ public class EstacaoView {
     }
 
     private void listar() {
-
         for (Estacao estacao : estacaoService.buscarTodasAsEstacoes()) {
 
             System.out.println("-------------------------");
@@ -79,7 +75,6 @@ public class EstacaoView {
     }
 
     private void buscar() {
-
         System.out.print("ID da estacao: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -97,7 +92,6 @@ public class EstacaoView {
     }
 
     private void alterar() {
-
         System.out.print("ID da estacao: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -123,7 +117,6 @@ public class EstacaoView {
     }
 
     private void excluir() {
-
         System.out.print("ID da estacao: ");
         long id = Long.parseLong(scanner.nextLine());
 

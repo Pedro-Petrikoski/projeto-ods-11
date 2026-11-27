@@ -3,12 +3,9 @@ package br.com.model;
 import java.io.*;
 
 public class PersistenciaBinario implements PersistenciaStrategy {
-
     @Override
     public void salvar(Relatorio relatorio, String nomeArquivo) {
-
         if (relatorio != null) {
-
             try (ObjectOutputStream oos = new ObjectOutputStream(
                     new FileOutputStream(nomeArquivo))) {
 
@@ -28,7 +25,6 @@ public class PersistenciaBinario implements PersistenciaStrategy {
 
     @Override
     public Relatorio carregar(String nomeArquivo) {
-
         try (ObjectInputStream ois = new ObjectInputStream(
                 new FileInputStream(nomeArquivo))) {
 

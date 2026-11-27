@@ -8,9 +8,7 @@ import jakarta.persistence.Persistence;
 import java.util.Scanner;
 
 public class Main {
-
     public static void main(String[] args) {
-
         EntityManagerFactory emf =
                 Persistence.createEntityManagerFactory("PostgresPU");
 

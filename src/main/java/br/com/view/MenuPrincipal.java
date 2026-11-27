@@ -12,7 +12,6 @@ import jakarta.persistence.EntityManager;
 import java.util.Scanner;
 
 public class MenuPrincipal {
-
     private final Scanner scanner;
     private final EstacaoView estacaoView;
     private final UsuarioView usuarioView;
@@ -22,7 +21,6 @@ public class MenuPrincipal {
     private final RelatorioController relatorioController;
 
     public MenuPrincipal(Scanner scanner, EntityManager em) {
-
         this.scanner = scanner;
 
         EstacaoService estacaoService = new EstacaoService(em);
@@ -50,7 +48,6 @@ public class MenuPrincipal {
     }
 
     public void iniciar() {
-
         boolean continuar = true;
 
         while (continuar) {

@@ -8,7 +8,6 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 
 public class ManutencaoService {
-
     private EntityManager em;
     private ManutencaoDao manutencaoDao;
     private BicicletaDao bicicletaDao;

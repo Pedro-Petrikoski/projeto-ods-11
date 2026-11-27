@@ -6,7 +6,6 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 
 public class ManutencaoDao extends GenericDao<Manutencao> {
-
     public ManutencaoDao(EntityManager em) {
         super(em, Manutencao.class);
     }

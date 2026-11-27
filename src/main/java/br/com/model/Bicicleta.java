@@ -11,7 +11,6 @@ import jakarta.persistence.ManyToOne;
 @Entity
 @Table(name = "bicicletas")
 public class Bicicleta {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

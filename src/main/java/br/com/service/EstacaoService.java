@@ -9,7 +9,6 @@ import br.com.dao.BicicletaDao;
 import br.com.dao.EmprestimoDao;
 
 public class EstacaoService {
-
     private EstacaoDao estacaoDao;
     private final BicicletaDao bicicletaDao;
     private final EmprestimoDao emprestimoDao;
@@ -27,7 +26,6 @@ public class EstacaoService {
 
     public void alterar(long id, String nome,
                         String endereco, int capacidade) {
-
         Estacao estacao = estacaoDao.buscarPorId(id);
 
         if (estacao == null) {
@@ -52,7 +50,6 @@ public class EstacaoService {
     }
 
     public void excluir(Estacao estacao) {
-
         if (!bicicletaDao.buscarPorEstacao(estacao.getId()).isEmpty()) {
             throw new IllegalArgumentException(
                     "A estacao possui bicicletas vinculadas.");
@@ -79,7 +76,6 @@ public class EstacaoService {
     }
 
     private void validar(Estacao estacao) {
-
         validarDados(
                 estacao.getNome(),
                 estacao.getEndereco(),
@@ -88,7 +84,6 @@ public class EstacaoService {
 
     private void validarDados(String nome, String endereco,
                               int capacidade) {
-
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException(
                     "O nome da estacao deve ser informado.");

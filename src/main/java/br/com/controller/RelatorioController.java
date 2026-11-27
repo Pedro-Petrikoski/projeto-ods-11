@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class RelatorioController {
-
     private final RelatorioService service;
     private final RelatorioView view;
     private final Map<Integer, Command> comandos = new HashMap<>();

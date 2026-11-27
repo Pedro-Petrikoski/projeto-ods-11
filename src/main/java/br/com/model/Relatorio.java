@@ -8,7 +8,6 @@ import java.util.Map;
 import br.com.util.FormatadorTempo;
 
 public class Relatorio implements Serializable {
-
     private static final long serialVersionUID = 1L;
 
     private LocalDateTime dataGeracao;
@@ -62,18 +61,8 @@ public class Relatorio implements Serializable {
         return bicicletasPorStatus;
     }
 
-    public void setBicicletasPorStatus(
-            Map<String, Long> bicicletasPorStatus) {
-        this.bicicletasPorStatus = bicicletasPorStatus;
-    }
-
     public Map<String, String> getOcupacaoEstacoes() {
         return ocupacaoEstacoes;
-    }
-
-    public void setOcupacaoEstacoes(
-            Map<String, String> ocupacaoEstacoes) {
-        this.ocupacaoEstacoes = ocupacaoEstacoes;
     }
 
     public long getEmprestimosAtivos() {
@@ -131,7 +120,6 @@ public class Relatorio implements Serializable {
 
     @Override
     public String toString() {
-
         DateTimeFormatter formato =
                 DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 

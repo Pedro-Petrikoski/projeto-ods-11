@@ -1,9 +1,7 @@
 package br.com.util;
 
 public class FormatadorCpf {
-
     public static String formatar(String cpf) {
-
         if (cpf == null) {
             return "";
         }

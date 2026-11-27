@@ -3,7 +3,6 @@ package br.com.command;
 import br.com.view.RelatorioView;
 
 public class OcupacaoEstacoesCommand implements Command {
-
     private final RelatorioView view;
 
     public OcupacaoEstacoesCommand(RelatorioView view) {

@@ -5,7 +5,6 @@ import br.com.service.RelatorioService;
 import br.com.view.RelatorioView;
 
 public class CarregarDeArquivoBinarioCommand implements Command {
-
     private final RelatorioService service;
     private final RelatorioView view;
 

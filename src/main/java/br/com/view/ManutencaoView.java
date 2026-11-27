@@ -8,7 +8,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class ManutencaoView {
-
     private final Scanner scanner;
     private final ManutencaoService manutencaoService;
     private final BicicletaService bicicletaService;
@@ -26,7 +25,6 @@ public class ManutencaoView {
     }
 
     public void iniciar() {
-
         boolean continuar = true;
 
         while (continuar) {
@@ -61,7 +59,6 @@ public class ManutencaoView {
     }
 
     private void iniciarManutencao() {
-
         System.out.println("\nBicicletas disponiveis:");
 
         bicicletaService.buscarTodasAsBicicletas()
@@ -82,7 +79,6 @@ public class ManutencaoView {
     }
 
     private void concluir() {
-
         listarPendentes();
 
         System.out.print("ID da manutencao: ");
@@ -94,7 +90,6 @@ public class ManutencaoView {
     }
 
     private void listar() {
-
         for (Manutencao manutencao :
                 manutencaoService.buscarTodasAsManutencoes()) {
 
@@ -103,7 +98,6 @@ public class ManutencaoView {
     }
 
     private void listarPendentes() {
-
         System.out.println("\nManutencoes pendentes:");
 
         for (Manutencao manutencao :
@@ -114,7 +108,6 @@ public class ManutencaoView {
     }
 
     private void buscar() {
-
         System.out.print("ID da manutencao: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -130,7 +123,6 @@ public class ManutencaoView {
     }
 
     private void buscarPorBicicleta() {
-
         System.out.print("ID da bicicleta: ");
         long idBicicleta = Long.parseLong(scanner.nextLine());
 
@@ -147,7 +139,6 @@ public class ManutencaoView {
     }
 
     private void exibirManutencao(Manutencao manutencao) {
-
         System.out.println("-------------------------");
         System.out.println("ID: " + manutencao.getId());
 

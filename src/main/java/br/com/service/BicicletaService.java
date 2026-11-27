@@ -11,7 +11,6 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 
 public class BicicletaService {
-
     private final BicicletaDao bicicletaDao;
     private final EstacaoDao estacaoDao;
     private final EmprestimoDao emprestimoDao;
@@ -32,7 +31,6 @@ public class BicicletaService {
 
     public void alterar(long id, String codigo,
                         String modelo, long idEstacao) {
-
         Bicicleta bicicleta = bicicletaDao.buscarPorId(id);
 
         if (bicicleta == null) {
@@ -56,7 +54,6 @@ public class BicicletaService {
     }
 
     public void excluir(Bicicleta bicicleta) {
-
         if (!"DISPONIVEL".equals(bicicleta.getStatus())) {
             throw new IllegalArgumentException(
                     "A bicicleta nao esta disponivel.");
@@ -94,7 +91,6 @@ public class BicicletaService {
     }
 
     private void validar(Bicicleta bicicleta) {
-
         if (bicicleta.getEstacao() == null ||
                 bicicleta.getEstacao().getId() == null) {
             throw new IllegalArgumentException(
@@ -112,7 +108,6 @@ public class BicicletaService {
 
     private Estacao validarDados(String codigo, String modelo,
                                  long idEstacao, Long id) {
-
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException(
                     "Codigo invalido.");

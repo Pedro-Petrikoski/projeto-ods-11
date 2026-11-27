@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class EmprestimoService {
-
     private EntityManager em;
     private EmprestimoDao emprestimoDao;
     private BicicletaDao bicicletaDao;

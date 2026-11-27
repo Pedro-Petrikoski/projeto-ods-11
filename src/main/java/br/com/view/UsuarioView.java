@@ -7,7 +7,6 @@ import java.util.Scanner;
 import br.com.util.FormatadorCpf;
 
 public class UsuarioView {
-
     private final Scanner scanner;
     private final UsuarioService usuarioService;
 
@@ -17,7 +16,6 @@ public class UsuarioView {
     }
 
     public void iniciar() {
-
         boolean continuar = true;
 
         while (continuar) {
@@ -50,7 +48,6 @@ public class UsuarioView {
     }
 
     private void cadastrar() {
-
         System.out.print("Nome: ");
         String nome = scanner.nextLine();
 
@@ -68,7 +65,6 @@ public class UsuarioView {
     }
 
     private void listar() {
-
         for (Usuario usuario : usuarioService.buscarTodosOsUsuarios()) {
 
             System.out.println("-------------------------");
@@ -81,7 +77,6 @@ public class UsuarioView {
     }
 
     private void buscar() {
-
         System.out.print("ID do usuario: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -100,7 +95,6 @@ public class UsuarioView {
     }
 
     private void alterar() {
-
         System.out.print("ID do usuario: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -126,7 +120,6 @@ public class UsuarioView {
     }
 
     private void excluir() {
-
         System.out.print("ID do usuario: ");
         long id = Long.parseLong(scanner.nextLine());
 

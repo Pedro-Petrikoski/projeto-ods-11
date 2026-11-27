@@ -9,7 +9,6 @@ import java.util.Scanner;
 import br.com.util.FormatadorTempo;
 
 public class RelatorioView {
-
     private final Scanner scanner;
     private final RelatorioService relatorioService;
 

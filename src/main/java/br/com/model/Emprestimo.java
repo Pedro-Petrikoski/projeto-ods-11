@@ -14,7 +14,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "emprestimos")
 public class Emprestimo {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -56,10 +55,6 @@ public class Emprestimo {
         return usuario;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
-
     public Bicicleta getBicicleta() {
         return bicicleta;
     }
@@ -72,10 +67,6 @@ public class Emprestimo {
         return estacaoRetirada;
     }
 
-    public void setEstacaoRetirada(Estacao estacaoRetirada) {
-        this.estacaoRetirada = estacaoRetirada;
-    }
-
     public Estacao getEstacaoDevolucao() {
         return estacaoDevolucao;
     }
@@ -86,10 +77,6 @@ public class Emprestimo {
 
     public LocalDateTime getDataRetirada() {
         return dataRetirada;
-    }
-
-    public void setDataRetirada(LocalDateTime dataRetirada) {
-        this.dataRetirada = dataRetirada;
     }
 
     public LocalDateTime getDataDevolucao() {

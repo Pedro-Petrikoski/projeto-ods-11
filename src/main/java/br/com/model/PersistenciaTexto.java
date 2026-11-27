@@ -6,12 +6,10 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 public class PersistenciaTexto implements PersistenciaStrategy {
-
     @Override
     public void salvar(Relatorio relatorio, String nomeArquivo) {
 
         if (relatorio != null) {
-
             try (BufferedWriter writer = new BufferedWriter(
                     new FileWriter(nomeArquivo,
                             StandardCharsets.UTF_8, false))) {
@@ -60,7 +58,6 @@ public class PersistenciaTexto implements PersistenciaStrategy {
 
     @Override
     public Relatorio carregar(String nomeArquivo) {
-
         try (BufferedReader reader = new BufferedReader(
                 new FileReader(nomeArquivo,
                         StandardCharsets.UTF_8))) {
@@ -146,7 +143,6 @@ public class PersistenciaTexto implements PersistenciaStrategy {
     private void escreverLinha(BufferedWriter writer,
                                String tipo,
                                String valor) throws IOException {
-
         writer.write(tipo + ";" + valor);
         writer.newLine();
     }
@@ -154,7 +150,6 @@ public class PersistenciaTexto implements PersistenciaStrategy {
     private void escreverMapa(BufferedWriter writer,
                               String tipo,
                               Map<String, ?> mapa) throws IOException {
-
         for (Map.Entry<String, ?> item : mapa.entrySet()) {
 
             String chave = item.getKey();
@@ -175,7 +170,6 @@ public class PersistenciaTexto implements PersistenciaStrategy {
     }
 
     private String recuperarChave(String[] partes) {
-
         if (partes.length != 3) {
             throw new IllegalArgumentException(
                     "Formato de indicador invalido.");

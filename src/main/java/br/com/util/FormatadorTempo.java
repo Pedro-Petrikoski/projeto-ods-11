@@ -1,9 +1,7 @@
 package br.com.util;
 
 public class FormatadorTempo {
-
     public static String formatar(double minutos) {
-
         long totalSegundos = Math.round(minutos * 60);
 
         long horas = totalSegundos / 3600;

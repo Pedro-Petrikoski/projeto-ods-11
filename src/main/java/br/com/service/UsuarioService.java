@@ -8,7 +8,6 @@ import java.util.List;
 import br.com.dao.EmprestimoDao;
 
 public class UsuarioService {
-
     private UsuarioDao usuarioDao;
     private final EmprestimoDao emprestimoDao;
 
@@ -23,7 +22,6 @@ public class UsuarioService {
     }
 
     public void alterar(long id, String nome, String cpf, String email) {
-
         Usuario usuario = usuarioDao.buscarPorId(id);
 
         if (usuario == null) {
@@ -62,7 +60,6 @@ public class UsuarioService {
     }
 
     private void validar(Usuario usuario) {
-
         validarDados(
                 usuario.getNome(),
                 usuario.getCpf(),
@@ -72,7 +69,6 @@ public class UsuarioService {
 
     private void validarDados(String nome, String cpf,
                               String email, Long id) {
-
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException(
                     "O nome deve ser informado.");
@@ -89,7 +85,6 @@ public class UsuarioService {
         }
 
         for (Usuario existente : usuarioDao.buscarPorCpf(cpf)) {
-
             if (!existente.getId().equals(id)) {
                 throw new IllegalArgumentException(
                         "CPF ja cadastrado.");

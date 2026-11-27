@@ -14,7 +14,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "manutencoes")
 public class Manutencao {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -53,16 +52,8 @@ public class Manutencao {
         return descricao;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
     public LocalDateTime getDataManutencao() {
         return dataManutencao;
-    }
-
-    public void setDataManutencao(LocalDateTime dataManutencao) {
-        this.dataManutencao = dataManutencao;
     }
 
     public String getStatus() {

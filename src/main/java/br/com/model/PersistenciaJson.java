@@ -8,12 +8,9 @@ import java.io.File;
 import java.io.IOException;
 
 public class PersistenciaJson implements PersistenciaStrategy {
-
     @Override
     public void salvar(Relatorio relatorio, String nomeArquivo) {
-
         if (relatorio != null) {
-
             try {
                 ObjectMapper objectMapper = new ObjectMapper();
 
@@ -42,7 +39,6 @@ public class PersistenciaJson implements PersistenciaStrategy {
 
     @Override
     public Relatorio carregar(String nomeArquivo) {
-
         try {
             ObjectMapper objectMapper = new ObjectMapper();
 

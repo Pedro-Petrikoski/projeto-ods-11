@@ -8,7 +8,6 @@ import br.com.service.EstacaoService;
 import java.util.Scanner;
 
 public class BicicletaView {
-
     private final Scanner scanner;
     private final BicicletaService bicicletaService;
     private final EstacaoService estacaoService;
@@ -23,7 +22,6 @@ public class BicicletaView {
     }
 
     public void iniciar() {
-
         boolean continuar = true;
 
         while (continuar) {
@@ -56,7 +54,6 @@ public class BicicletaView {
     }
 
     private void cadastrar() {
-
         System.out.print("Codigo: ");
         String codigo = scanner.nextLine();
 
@@ -81,7 +78,6 @@ public class BicicletaView {
     }
 
     private void listar() {
-
         for (Bicicleta bicicleta :
                 bicicletaService.buscarTodasAsBicicletas()) {
 
@@ -90,7 +86,6 @@ public class BicicletaView {
     }
 
     private void buscar() {
-
         System.out.print("ID da bicicleta: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -105,7 +100,6 @@ public class BicicletaView {
     }
 
     private void alterar() {
-
         System.out.print("ID da bicicleta: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -139,7 +133,6 @@ public class BicicletaView {
     }
 
     private void excluir() {
-
         System.out.print("ID da bicicleta: ");
         long id = Long.parseLong(scanner.nextLine());
 
@@ -162,7 +155,6 @@ public class BicicletaView {
     }
 
     private void exibirBicicleta(Bicicleta bicicleta) {
-
         System.out.println("-------------------------");
         System.out.println("ID: " + bicicleta.getId());
         System.out.println("Codigo: " + bicicleta.getCodigo());
@@ -178,7 +170,6 @@ public class BicicletaView {
     }
 
     private void listarEstacoes() {
-
         System.out.println("\nEstacoes cadastradas:");
 
         for (Estacao estacao :

@@ -6,7 +6,6 @@ import jakarta.persistence.EntityManager;
 import java.util.List;
 
 public class BicicletaDao extends GenericDao<Bicicleta> {
-
     public BicicletaDao(EntityManager em) {
         super(em, Bicicleta.class);
     }
