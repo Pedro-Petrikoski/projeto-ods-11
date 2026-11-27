@@ -3,13 +3,10 @@ package br.com.view;
 import br.com.model.Estacao;
 import br.com.model.Relatorio;
 import br.com.service.RelatorioService;
-import br.com.model.PersistenciaStrategy;
-import br.com.model.PersistenciaTexto;
-import br.com.model.PersistenciaBinario;
-import br.com.model.PersistenciaJson;
 
 import java.util.Map;
 import java.util.Scanner;
+import br.com.util.FormatadorTempo;
 
 public class RelatorioView {
 
@@ -23,49 +20,49 @@ public class RelatorioView {
         this.relatorioService = relatorioService;
     }
 
-    public void iniciar() {
-        boolean continuar = true;
+    public void exibirMenu() {
+        System.out.println("\n===== RELATORIOS =====");
+        System.out.println("1. Bicicletas por status");
+        System.out.println("2. Ocupacao das estacoes");
+        System.out.println("3. Quantidade de emprestimos");
+        System.out.println("4. Tempo medio de utilizacao");
+        System.out.println("5. Ranking de bicicletas");
+        System.out.println("6. Ranking de estacoes");
+        System.out.println("7. Manutencoes por status");
+        System.out.println("8. Relatorio geral");
+        System.out.println("9. Salvar em arquivo texto");
+        System.out.println("10. Carregar de arquivo texto");
+        System.out.println("11. Salvar em arquivo binario");
+        System.out.println("12. Carregar de arquivo binario");
+        System.out.println("13. Salvar em arquivo JSON");
+        System.out.println("14. Carregar de arquivo JSON");
+        System.out.println("0. Voltar");
+    }
 
-        while (continuar) {
+    public int lerOpcao() {
+        System.out.print("Escolha uma opcao: ");
 
-            System.out.println("\n===== RELATORIOS =====");
-            System.out.println("1. Bicicletas por status");
-            System.out.println("2. Ocupacao das estacoes");
-            System.out.println("3. Quantidade de emprestimos");
-            System.out.println("4. Tempo medio de utilizacao");
-            System.out.println("5. Ranking de bicicletas");
-            System.out.println("6. Ranking de estacoes");
-            System.out.println("7. Manutencoes por status");
-            System.out.println("8. Relatorio geral");
-            System.out.println("9. Salvar relatorio");
-            System.out.println("10. Carregar relatorio");
-            System.out.println("0. Voltar");
-            System.out.print("Escolha uma opcao: ");
-
-            String opcao = scanner.nextLine();
-
-            try {
-                switch (opcao) {
-                    case "1" -> bicicletasPorStatus();
-                    case "2" -> ocupacaoEstacoes();
-                    case "3" -> quantidadeEmprestimos();
-                    case "4" -> tempoMedioUtilizacao();
-                    case "5" -> rankingBicicletas();
-                    case "6" -> rankingEstacoes();
-                    case "7" -> manutencoesPorStatus();
-                    case "8" -> relatorioGeral();
-                    case "9" -> salvarRelatorio();
-                    case "10" -> carregarRelatorio();
-                    case "0" -> continuar = false;
-                    default -> System.out.println("Opcao invalida!");
-                }
-            } catch (RuntimeException e) {
-                System.out.println("Erro: " + e.getMessage());
-            }
+        try {
+            return Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            return -1;
         }
     }
 
-    private void bicicletasPorStatus() {
+    public String lerNomeArquivo() {
+        System.out.print("Nome do arquivo (sem extensao): ");
+        return scanner.nextLine();
+    }
+
+    public void exibirMensagem(String mensagem) {
+        System.out.println(mensagem);
+    }
+
+    public void exibirRelatorio(Relatorio relatorio) {
+        System.out.println(relatorio);
+    }
+
+    public void bicicletasPorStatus() {
         System.out.println("\n===== BICICLETAS POR STATUS =====");
 
         Map<String, Long> resultado =
@@ -88,7 +85,7 @@ public class RelatorioView {
         System.out.println("Total: " + total);
     }
 
-    private void ocupacaoEstacoes() {
+    public void ocupacaoEstacoes() {
         System.out.println("\n===== OCUPACAO DAS ESTACOES =====");
 
         Map<Estacao, Long> resultado =
@@ -116,7 +113,7 @@ public class RelatorioView {
         }
     }
 
-    private void quantidadeEmprestimos() {
+    public void quantidadeEmprestimos() {
         System.out.println("\n===== QUANTIDADE DE EMPRESTIMOS =====");
 
         long ativos =
@@ -130,7 +127,7 @@ public class RelatorioView {
         System.out.println("Total: " + (ativos + finalizados));
     }
 
-    private void tempoMedioUtilizacao() {
+    public void tempoMedioUtilizacao() {
         System.out.println("\n===== TEMPO MEDIO DE UTILIZACAO =====");
 
         if (relatorioService.quantidadeEmprestimosFinalizados() == 0) {
@@ -140,22 +137,23 @@ public class RelatorioView {
 
         double media = relatorioService.tempoMedioUtilizacao();
 
-        System.out.printf("Tempo medio: %.2f minutos%n", media);
+        System.out.println("Tempo medio: " +
+                FormatadorTempo.formatar(media));
     }
 
-    private void rankingBicicletas() {
+    public void rankingBicicletas() {
         System.out.println("\n===== BICICLETAS MAIS UTILIZADAS =====");
 
         exibirRanking(relatorioService.rankingBicicletas());
     }
 
-    private void rankingEstacoes() {
+    public void rankingEstacoes() {
         System.out.println("\n===== ESTACOES COM MAIS RETIRADAS =====");
 
         exibirRanking(relatorioService.rankingEstacoes());
     }
 
-    private void manutencoesPorStatus() {
+    public void manutencoesPorStatus() {
         System.out.println("\n===== MANUTENCOES POR STATUS =====");
 
         Map<String, Long> resultado =
@@ -175,7 +173,7 @@ public class RelatorioView {
         System.out.println("Total: " + total);
     }
 
-    private void exibirRanking(Map<String, Long> ranking) {
+    public void exibirRanking(Map<String, Long> ranking) {
         if (ranking.isEmpty()) {
             System.out.println("Nenhum emprestimo registrado.");
             return;
@@ -193,81 +191,10 @@ public class RelatorioView {
         }
     }
 
-    private void relatorioGeral() {
+    public void relatorioGeral() {
         Relatorio relatorio =
                 relatorioService.gerarRelatorio();
 
         System.out.println(relatorio);
-    }
-
-    private void salvarRelatorio() {
-        selecionarPersistencia(true);
-    }
-
-    private void carregarRelatorio() {
-        selecionarPersistencia(false);
-    }
-
-    private void selecionarPersistencia(boolean salvar) {
-
-        System.out.println("\n===== FORMATO DE PERSISTENCIA =====");
-        System.out.println("1. Texto");
-        System.out.println("2. Binario");
-        System.out.println("3. JSON");
-        System.out.println("0. Voltar");
-        System.out.print("Escolha uma opcao: ");
-
-        String opcao = scanner.nextLine();
-
-        PersistenciaStrategy estrategia;
-        String extensao;
-
-        switch (opcao) {
-
-            case "1" -> {
-                estrategia = new PersistenciaTexto();
-                extensao = ".txt";
-            }
-
-            case "2" -> {
-                estrategia = new PersistenciaBinario();
-                extensao = ".dat";
-            }
-
-            case "3" -> {
-                estrategia = new PersistenciaJson();
-                extensao = ".json";
-            }
-
-            case "0" -> {
-                return;
-            }
-
-            default -> {
-                System.out.println("Opcao invalida!");
-                return;
-            }
-        }
-
-        System.out.print("Nome do arquivo: ");
-        String nomeArquivo = scanner.nextLine() + extensao;
-
-        relatorioService.setEstrategiaPersistencia(estrategia);
-
-        if (salvar) {
-
-            relatorioService.salvar(nomeArquivo);
-
-            System.out.println("Relatorio salvo com sucesso!");
-            System.out.println("Arquivo: relatorios/" + nomeArquivo);
-
-        } else {
-
-            Relatorio relatorio =
-                    relatorioService.carregar(nomeArquivo);
-
-            System.out.println("Relatorio carregado com sucesso!");
-            System.out.println(relatorio);
-        }
     }
 }

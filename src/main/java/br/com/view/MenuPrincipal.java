@@ -6,6 +6,7 @@ import br.com.service.EstacaoService;
 import br.com.service.ManutencaoService;
 import br.com.service.UsuarioService;
 import br.com.service.RelatorioService;
+import br.com.controller.RelatorioController;
 import jakarta.persistence.EntityManager;
 
 import java.util.Scanner;
@@ -18,7 +19,7 @@ public class MenuPrincipal {
     private final BicicletaView bicicletaView;
     private final EmprestimoView emprestimoView;
     private final ManutencaoView manutencaoView;
-    private final RelatorioView relatorioView;
+    private final RelatorioController relatorioController;
 
     public MenuPrincipal(Scanner scanner, EntityManager em) {
 
@@ -42,8 +43,10 @@ public class MenuPrincipal {
                 bicicletaService, estacaoService);
         this.manutencaoView = new ManutencaoView(
                 scanner, manutencaoService, bicicletaService);
-        this.relatorioView = new RelatorioView(
-                scanner, relatorioService);
+        RelatorioView relatorioView =
+                new RelatorioView(scanner, relatorioService);
+        this.relatorioController =
+                new RelatorioController(relatorioService, relatorioView);
     }
 
     public void iniciar() {
@@ -70,7 +73,7 @@ public class MenuPrincipal {
                 case "3" -> bicicletaView.iniciar();
                 case "4" -> emprestimoView.iniciar();
                 case "5" -> manutencaoView.iniciar();
-                case "6" -> relatorioView.iniciar();
+                case "6" -> relatorioController.iniciar();
                 case "0" -> continuar = false;
                 default -> System.out.println("Opcao invalida!");
             }

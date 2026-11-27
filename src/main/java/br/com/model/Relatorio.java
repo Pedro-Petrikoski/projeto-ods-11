@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import br.com.util.FormatadorTempo;
 
 public class Relatorio implements Serializable {
 
@@ -182,9 +183,9 @@ public class Relatorio implements Serializable {
                 .append("\n");
 
         if (emprestimosFinalizados > 0) {
-            sb.append(String.format(
-                    "Tempo medio: %.2f minutos%n",
-                    tempoMedioUtilizacao));
+            sb.append("Tempo medio: ")
+                    .append(FormatadorTempo.formatar(tempoMedioUtilizacao))
+                    .append("\n");
         } else {
             sb.append("Nenhum emprestimo finalizado.\n");
         }

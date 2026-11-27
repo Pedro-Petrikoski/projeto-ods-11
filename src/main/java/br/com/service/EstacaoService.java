@@ -25,16 +25,28 @@ public class EstacaoService {
         estacaoDao.cadastrar(estacao);
     }
 
-    public void alterar(Estacao estacao) {
-        validar(estacao);
+    public void alterar(long id, String nome,
+                        String endereco, int capacidade) {
 
-        int quantidade = bicicletaDao
-                .buscarPorEstacao(estacao.getId()).size();
+        Estacao estacao = estacaoDao.buscarPorId(id);
 
-        if (estacao.getCapacidade() < quantidade) {
+        if (estacao == null) {
+            throw new IllegalArgumentException(
+                    "Estacao nao encontrada.");
+        }
+
+        validarDados(nome, endereco, capacidade);
+
+        int quantidade = bicicletaDao.buscarPorEstacao(id).size();
+
+        if (capacidade < quantidade) {
             throw new IllegalArgumentException(
                     "A capacidade nao pode ser inferior a quantidade de bicicletas da estacao.");
         }
+
+        estacao.setNome(nome);
+        estacao.setEndereco(endereco);
+        estacao.setCapacidade(capacidade);
 
         estacaoDao.atualizar(estacao);
     }
@@ -67,16 +79,29 @@ public class EstacaoService {
     }
 
     private void validar(Estacao estacao) {
-        if (estacao.getNome() == null || estacao.getNome().isBlank()) {
-            throw new IllegalArgumentException("O nome da estacao deve ser informado.");
+
+        validarDados(
+                estacao.getNome(),
+                estacao.getEndereco(),
+                estacao.getCapacidade());
+    }
+
+    private void validarDados(String nome, String endereco,
+                              int capacidade) {
+
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O nome da estacao deve ser informado.");
         }
 
-        if (estacao.getEndereco() == null || estacao.getEndereco().isBlank()) {
-            throw new IllegalArgumentException("O endereco da estacao deve ser informado.");
+        if (endereco == null || endereco.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O endereco da estacao deve ser informado.");
         }
 
-        if (estacao.getCapacidade() <= 0) {
-            throw new IllegalArgumentException("A capacidade deve ser maior que zero.");
+        if (capacidade <= 0) {
+            throw new IllegalArgumentException(
+                    "A capacidade deve ser maior que zero.");
         }
     }
 }

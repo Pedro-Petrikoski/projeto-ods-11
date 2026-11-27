@@ -4,6 +4,7 @@ import br.com.model.Usuario;
 import br.com.service.UsuarioService;
 
 import java.util.Scanner;
+import br.com.util.FormatadorCpf;
 
 public class UsuarioView {
 
@@ -73,7 +74,8 @@ public class UsuarioView {
             System.out.println("-------------------------");
             System.out.println("ID: " + usuario.getId());
             System.out.println("Nome: " + usuario.getNome());
-            System.out.println("CPF: " + usuario.getCpf());
+            System.out.println("CPF: " +
+                    FormatadorCpf.formatar(usuario.getCpf()));
             System.out.println("Email: " + usuario.getEmail());
         }
     }
@@ -92,7 +94,8 @@ public class UsuarioView {
 
         System.out.println("ID: " + usuario.getId());
         System.out.println("Nome: " + usuario.getNome());
-        System.out.println("CPF: " + usuario.getCpf());
+        System.out.println("CPF: " +
+                FormatadorCpf.formatar(usuario.getCpf()));
         System.out.println("Email: " + usuario.getEmail());
     }
 
@@ -117,22 +120,7 @@ public class UsuarioView {
         System.out.print("Novo email: ");
         String email = scanner.nextLine();
 
-        String nomeAnterior = usuario.getNome();
-        String cpfAnterior = usuario.getCpf();
-        String emailAnterior = usuario.getEmail();
-
-        usuario.setNome(nome);
-        usuario.setCpf(cpf);
-        usuario.setEmail(email);
-
-        try {
-            usuarioService.alterar(usuario);
-        } catch (RuntimeException e) {
-            usuario.setNome(nomeAnterior);
-            usuario.setCpf(cpfAnterior);
-            usuario.setEmail(emailAnterior);
-            throw e;
-        }
+        usuarioService.alterar(id, nome, cpf, email);
 
         System.out.println("Usuario alterado com sucesso!");
     }

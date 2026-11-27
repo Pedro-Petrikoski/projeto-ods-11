@@ -30,14 +30,28 @@ public class BicicletaService {
         bicicletaDao.cadastrar(bicicleta);
     }
 
-    public void alterar(Bicicleta bicicleta) {
+    public void alterar(long id, String codigo,
+                        String modelo, long idEstacao) {
+
+        Bicicleta bicicleta = bicicletaDao.buscarPorId(id);
+
+        if (bicicleta == null) {
+            throw new IllegalArgumentException(
+                    "Bicicleta nao encontrada.");
+        }
 
         if (!"DISPONIVEL".equals(bicicleta.getStatus())) {
             throw new IllegalArgumentException(
                     "Somente bicicletas disponiveis podem ser alteradas.");
         }
 
-        validar(bicicleta);
+        Estacao estacao = validarDados(
+                codigo, modelo, idEstacao, id);
+
+        bicicleta.setCodigo(codigo);
+        bicicleta.setModelo(modelo);
+        bicicleta.setEstacao(estacao);
+
         bicicletaDao.atualizar(bicicleta);
     }
 
@@ -81,35 +95,44 @@ public class BicicletaService {
 
     private void validar(Bicicleta bicicleta) {
 
-        if (bicicleta.getCodigo() == null ||
-                bicicleta.getCodigo().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Codigo invalido.");
-        }
-
-        if (bicicleta.getModelo() == null ||
-                bicicleta.getModelo().isBlank()) {
-            throw new IllegalArgumentException(
-                    "Modelo invalido.");
-        }
-
-        for (Bicicleta existente :
-                bicicletaDao.buscarPorCodigo(bicicleta.getCodigo())) {
-
-            if (!existente.getId().equals(bicicleta.getId())) {
-                throw new IllegalArgumentException(
-                        "Codigo ja cadastrado.");
-            }
-        }
-
         if (bicicleta.getEstacao() == null ||
                 bicicleta.getEstacao().getId() == null) {
             throw new IllegalArgumentException(
                     "Estacao invalida.");
         }
 
-        Estacao estacao = estacaoDao.buscarPorId(
-                bicicleta.getEstacao().getId());
+        Estacao estacao = validarDados(
+                bicicleta.getCodigo(),
+                bicicleta.getModelo(),
+                bicicleta.getEstacao().getId(),
+                bicicleta.getId());
+
+        bicicleta.setEstacao(estacao);
+    }
+
+    private Estacao validarDados(String codigo, String modelo,
+                                 long idEstacao, Long id) {
+
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Codigo invalido.");
+        }
+
+        if (modelo == null || modelo.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Modelo invalido.");
+        }
+
+        for (Bicicleta existente :
+                bicicletaDao.buscarPorCodigo(codigo)) {
+
+            if (!existente.getId().equals(id)) {
+                throw new IllegalArgumentException(
+                        "Codigo ja cadastrado.");
+            }
+        }
+
+        Estacao estacao = estacaoDao.buscarPorId(idEstacao);
 
         if (estacao == null) {
             throw new IllegalArgumentException(
@@ -117,9 +140,9 @@ public class BicicletaService {
         }
 
         long quantidade = bicicletaDao
-                .buscarPorEstacao(estacao.getId())
+                .buscarPorEstacao(idEstacao)
                 .stream()
-                .filter(b -> !b.getId().equals(bicicleta.getId()))
+                .filter(b -> !b.getId().equals(id))
                 .count();
 
         if (quantidade >= estacao.getCapacidade()) {
@@ -127,6 +150,6 @@ public class BicicletaService {
                     "A estacao atingiu sua capacidade maxima.");
         }
 
-        bicicleta.setEstacao(estacao);
+        return estacao;
     }
 }

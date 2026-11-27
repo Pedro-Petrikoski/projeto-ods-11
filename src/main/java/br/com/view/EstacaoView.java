@@ -117,27 +117,7 @@ public class EstacaoView {
         System.out.print("Nova capacidade: ");
         int capacidade = Integer.parseInt(scanner.nextLine());
 
-        if (nome.isBlank() || endereco.isBlank() || capacidade <= 0) {
-            System.out.println("Dados invalidos!");
-            return;
-        }
-
-        String nomeAnterior = estacao.getNome();
-        String enderecoAnterior = estacao.getEndereco();
-        int capacidadeAnterior = estacao.getCapacidade();
-
-        estacao.setNome(nome);
-        estacao.setEndereco(endereco);
-        estacao.setCapacidade(capacidade);
-
-        try {
-            estacaoService.alterar(estacao);
-        } catch (RuntimeException e) {
-            estacao.setNome(nomeAnterior);
-            estacao.setEndereco(enderecoAnterior);
-            estacao.setCapacidade(capacidadeAnterior);
-            throw e;
-        }
+        estacaoService.alterar(id, nome, endereco, capacidade);
 
         System.out.println("Estacao alterada com sucesso!");
     }

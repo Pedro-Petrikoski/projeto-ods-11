@@ -22,8 +22,21 @@ public class UsuarioService {
         usuarioDao.cadastrar(usuario);
     }
 
-    public void alterar(Usuario usuario) {
-        validar(usuario);
+    public void alterar(long id, String nome, String cpf, String email) {
+
+        Usuario usuario = usuarioDao.buscarPorId(id);
+
+        if (usuario == null) {
+            throw new IllegalArgumentException(
+                    "Usuario nao encontrado.");
+        }
+
+        validarDados(nome, cpf, email, id);
+
+        usuario.setNome(nome);
+        usuario.setCpf(cpf);
+        usuario.setEmail(email);
+
         usuarioDao.atualizar(usuario);
     }
 
@@ -49,21 +62,37 @@ public class UsuarioService {
     }
 
     private void validar(Usuario usuario) {
-        if (usuario.getNome() == null || usuario.getNome().isBlank()) {
-            throw new IllegalArgumentException("O nome deve ser informado.");
+
+        validarDados(
+                usuario.getNome(),
+                usuario.getCpf(),
+                usuario.getEmail(),
+                usuario.getId());
+    }
+
+    private void validarDados(String nome, String cpf,
+                              String email, Long id) {
+
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O nome deve ser informado.");
         }
 
-        if (usuario.getCpf() == null || usuario.getCpf().isBlank()) {
-            throw new IllegalArgumentException("O CPF deve ser informado.");
+        if (cpf == null || cpf.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O CPF deve ser informado.");
         }
 
-        if (usuario.getEmail() == null || usuario.getEmail().isBlank()) {
-            throw new IllegalArgumentException("O email deve ser informado.");
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O email deve ser informado.");
         }
 
-        for (Usuario existente : usuarioDao.buscarPorCpf(usuario.getCpf())) {
-            if (!existente.getId().equals(usuario.getId())) {
-                throw new IllegalArgumentException("CPF ja cadastrado.");
+        for (Usuario existente : usuarioDao.buscarPorCpf(cpf)) {
+
+            if (!existente.getId().equals(id)) {
+                throw new IllegalArgumentException(
+                        "CPF ja cadastrado.");
             }
         }
     }

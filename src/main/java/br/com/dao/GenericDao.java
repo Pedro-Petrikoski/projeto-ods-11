@@ -20,8 +20,10 @@ public abstract class GenericDao<T> {
             em.persist(entity);
             em.getTransaction().commit();
         } catch (Exception e) {
-            em.getTransaction().rollback();
-            throw new DataAccessException("Erro ao cadastrar a entidade: " + entity.getClass().getSimpleName(), e);
+            rollback();
+            throw new DataAccessException(
+                    "Erro ao cadastrar a entidade: " +
+                            entity.getClass().getSimpleName(), e);
         }
     }
 
@@ -31,8 +33,10 @@ public abstract class GenericDao<T> {
             em.merge(entity);
             em.getTransaction().commit();
         } catch (Exception e) {
-            em.getTransaction().rollback();
-            throw new DataAccessException("Erro ao atualizar a entidade: " + entity.getClass().getSimpleName(), e);
+            rollback();
+            throw new DataAccessException(
+                    "Erro ao atualizar a entidade: " +
+                            entity.getClass().getSimpleName(), e);
         }
     }
 
@@ -42,8 +46,10 @@ public abstract class GenericDao<T> {
             em.remove(entity);
             em.getTransaction().commit();
         } catch (Exception e) {
-            em.getTransaction().rollback();
-            throw new DataAccessException("Erro ao remover a entidade: " + entity.getClass().getSimpleName(), e);
+            rollback();
+            throw new DataAccessException(
+                    "Erro ao remover a entidade: " +
+                            entity.getClass().getSimpleName(), e);
         }
     }
 
@@ -63,5 +69,13 @@ public abstract class GenericDao<T> {
         } catch (Exception e) {
             throw new DataAccessException("Erro ao buscar todos de: " + entityClass.getSimpleName(), e);
         }
+    }
+
+    private void rollback() {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+
+        em.clear();
     }
 }

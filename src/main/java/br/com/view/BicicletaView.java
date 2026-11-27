@@ -132,24 +132,8 @@ public class BicicletaView {
         System.out.print("ID da nova estacao: ");
         long idEstacao = Long.parseLong(scanner.nextLine());
 
-        Estacao estacao = estacaoService.buscarEstacaoPorId(idEstacao);
-
-        String codigoAnterior = bicicleta.getCodigo();
-        String modeloAnterior = bicicleta.getModelo();
-        Estacao estacaoAnterior = bicicleta.getEstacao();
-
-        bicicleta.setCodigo(codigo);
-        bicicleta.setModelo(modelo);
-        bicicleta.setEstacao(estacao);
-
-        try {
-            bicicletaService.alterar(bicicleta);
-        } catch (RuntimeException e) {
-            bicicleta.setCodigo(codigoAnterior);
-            bicicleta.setModelo(modeloAnterior);
-            bicicleta.setEstacao(estacaoAnterior);
-            throw e;
-        }
+        bicicletaService.alterar(
+                id, codigo, modelo, idEstacao);
 
         System.out.println("Bicicleta alterada com sucesso!");
     }
